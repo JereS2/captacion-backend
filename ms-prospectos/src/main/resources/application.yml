@@ -1,0 +1,25 @@
+server:
+  port: 8081
+  # 0.0.0.0 permite que un teléfono en la misma red Wi-Fi llegue al servicio
+  address: 0.0.0.0
+
+spring:
+  application:
+    name: ms-prospectos
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/captacion_prospectos?createDatabaseIfNotExist=true&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USER:captacion}
+    password: ${DB_PASSWORD:captacion}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
+        jdbc:
+          time_zone: UTC
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
