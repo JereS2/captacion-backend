@@ -1,0 +1,25 @@
+# Base de datos MySQL 8 compartida por ambos microservicios.
+# Cada microservicio usa su propio esquema (captacion_prospectos y captacion_eventos).
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: captacion-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: captacion
+      MYSQL_PASSWORD: captacion
+      TZ: America/Santiago
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql-data:
